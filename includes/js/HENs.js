@@ -9,7 +9,7 @@ var GOLDHEN_VERSIONS = {
 
 var GOLDHEN_DEFAULT = 'GHv2.4b19.3'; // Latest
 var HEN_BASE_PATH   = './includes/payloads/HEN/';
-var DEFAULT_HEN     = "GoldHEN";
+var DEFAULT_HEN     = "gitHEN";
 
 function GoldHEN() {
     var version = storage.getString('GHVer', GOLDHEN_DEFAULT);
@@ -21,7 +21,7 @@ function PS4HEN() {
     var PS4HENFile = "";
     if (getPs4FwVersion() == 4.74) PS4HENFile = "PS4HEN-474.bin";
     else if (getPs4FwVersion() == 4.55) PS4HENFile = "PS4HEN-455.bin";
-    else PS4HENFile = "PS4HEN.bin"; 
+    else PS4HENFile = "PS4HEN.bin";
 
     storage.session.set('payload_path', HEN_BASE_PATH + PS4HENFile);
 }
@@ -30,13 +30,19 @@ function nexHEN() {
     storage.session.set('payload_path', HEN_BASE_PATH + 'nexHEN-ps4.bin');
 }
 
+function gitHEN() {
+    storage.session.set('payload_path', HEN_BASE_PATH + 'gitHEN-ps4.bin');
+}
+
 function chooseHEN() {
-    if (user.currentJbFlavor === 'PS4HEN') {
+    if (user.currentJbFlavor === 'GoldHEN') {
+        GoldHEN();
+    } else if (user.currentJbFlavor === 'PS4HEN') {
         PS4HEN();
-    } else if (user.currentJbFlavor === 'nexHEN'){
+    } else if (user.currentJbFlavor === 'nexHEN') {
         nexHEN();
     } else {
-        GoldHEN();
+        gitHEN();
     }
 }
 
@@ -76,7 +82,7 @@ function isGoldHENVersionAllowed(version) {
     }
 
     // 6.xx support (not 6.72) starts at goldhen_v2.4b19.bin
-    if (fw >= 6.00 && fw <= 6.70){
+    if (fw >= 6.00 && fw <= 6.70) {
         return version === GOLDHEN_DEFAULT || version === 'GHv2.4b19';
     }
 
@@ -107,10 +113,8 @@ function updateHenFlavorVisibility(fwVersion) {
     var fwNum = parseFloat(fwVersion);
     if (isNaN(fwNum)) return;
     var hideGoldHEN = (fwNum > 14.05 || fwNum < 5.05) ? true : false;
-    
-    var hidenexHEN = (fwNum > 14.05 || fwNum < 4.74) ? true : false;
-
-    var hidePS4HEN = (fwNum > 14.05 && fwNum != 4.55 && fwNum != 4.74) ? true : false;
+    var hidenexHEN  = (fwNum > 14.05 || fwNum < 4.74) ? true : false;
+    var hidePS4HEN  = (fwNum > 14.05 && fwNum != 4.55 && fwNum != 4.74) ? true : false;
 
     var goldHenInputInitial = document.getElementById('goldhen-label-initial');
     var goldHenInputExploit = document.getElementById('goldhen-label-exploit');
@@ -129,18 +133,18 @@ function updateHenFlavorVisibility(fwVersion) {
             toggleVisibility(goldHenVersionSelector.id, !hideGoldHEN);
         }
         var henInputs = document.querySelectorAll(
-            'input[name="hen"][value="PS4HEN"], input[name="hen2"][value="PS4HEN"]'
+            'input[name="hen"][value="gitHEN"], input[name="hen2"][value="gitHEN"]'
         );
         for (var i = 0; i < henInputs.length; i++) {
             henInputs[i].checked = true;
         }
-        user.currentJbFlavor = 'PS4HEN';
-        storage.set('jailbreakFlavor', 'PS4HEN');
+        user.currentJbFlavor = 'gitHEN';
+        storage.set('jailbreakFlavor', 'gitHEN');
     }
 
-    toggleVisibility(nexHENInputInitial.id, !hidenexHEN);
-    toggleVisibility(nexHENInputExploit.id, !hidenexHEN);
+    if (nexHENInputInitial) toggleVisibility(nexHENInputInitial.id, !hidenexHEN);
+    if (nexHENInputExploit) toggleVisibility(nexHENInputExploit.id, !hidenexHEN);
 
-    toggleVisibility(PS4HENInputInitial.id, !hidePS4HEN);
-    toggleVisibility(PS4HENInputExploit.id, !hidePS4HEN);
+    if (PS4HENInputInitial) toggleVisibility(PS4HENInputInitial.id, !hidePS4HEN);
+    if (PS4HENInputExploit) toggleVisibility(PS4HENInputExploit.id, !hidePS4HEN);
 }
