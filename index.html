@@ -7,7 +7,7 @@
     <title>WebKitty</title>
     <meta name="description"
         content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05." />
-    <meta name="author" content="Rayan Chabani (@b00lack_new_hacker)">
+    <meta name="author" content="gitHEN">
     <meta name="keywords"
         content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, WebKitty, gitHEN, PSFree Enhanced, cssfontface, lapse, netctrl, slopkit, relapse">
 
@@ -17,15 +17,15 @@
     <meta property="og:title" content="WebKitty">
     <meta property="og:description"
         content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05.">
-    <meta property="og:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
-    <meta property="og:url" content="http://webkitty.arabpixel.net">
+    <meta property="og:image" content="https://rayanchabani1.github.io/WebKitty/includes/assets/icons/webkitty.svg">
+    <meta property="og:url" content="https://rayanchabani1.github.io/WebKitty/">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="WebKitty">
     <meta name="twitter:description"
         content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05.">
-    <meta name="twitter:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
+    <meta name="twitter:image" content="https://rayanchabani1.github.io/WebKitty/includes/assets/icons/webkitty.svg">
     <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
@@ -45,18 +45,13 @@
         else
             document.dir = "ltr";
 
-        // redirect to http request
+        // Keep HTTPS on GitHub Pages so AppCache and payloads do not fail mixed-content redirects
         var goToHttps = localStorage.getItem("dontHTTPS") != "1";
         var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
         var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
         var isCurrentHTTPS = window.location.protocol === 'https:';
-        if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
-            if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
-                window.abortLoading = true;
-                window.location.href = "http://webkitty.arabpixel.net";
-            } else {
-                localStorage.setItem("dontHTTPS", "1");
-            }
+        if (isThisPS4 && !goToHttps && !isLocalServer && !isCurrentHTTPS) {
+            window.location.replace(window.location.href.replace(/^http:/, 'https:'));
         }
     </script>
 </head>
@@ -134,10 +129,10 @@
                 <p id="exploitChainLabel" class="text-white/70 text-lg mb-4">-</p>
             </div>
             <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
+                href="./" style="text-decoration: none;">
                 <button
                     class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
-                    payloads using a PayLoader - External link</button>
+                    payloads using a PayLoader - Local host</button>
             </a>
 
             <!-- Jailbreak flavor options -->
@@ -422,10 +417,10 @@
                     </div>
                     <a hidden
                         class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                        href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
+                        href="./" style="text-decoration: none;">
                         <button
                             class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
-                            payloads using a payload loader - External link</button>
+                            payloads using a payload loader - Local host</button>
                     </a>
                 </div>
             </div>
@@ -440,7 +435,7 @@
             <h2 class="text-2xl font-bold">About WebKitty</h2>
             <div class="space-y-2 text-white/80">
                 <p>Version: 2.0</p>
-                <p>gitHEN &amp; WebKitty PS4 Exploit Host</p>
+                <p>gitHEN PS4 Exploit Host</p>
                 <p>Hosted on GitHub Pages</p>
             </div>
             <div id="PS4FWOK" class="mt-4">
@@ -465,7 +460,6 @@
             </small>
             <h3 class="text-l font-bold mt-4 mb-2" id="creditsHeader">Credits</h3>
             <div class="flex flex-wrap justify-around text-sm text-white/70 mb-2">
-                <p>Rayan Chabani (@b00lack_new_hacker)</p>
                 <p>gitHEN</p>
             </div>
 
